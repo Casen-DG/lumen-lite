@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "modules": [
+    { "id": "kb", "name": "知识库" },
+    { "id": "mail", "name": "邮件摘要" },
+    { "id": "voice", "name": "语音输入" }
+  ]
+}
