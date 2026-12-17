@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumen Lite</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Lumen Lite</h1>
+<p class="sub">Lumen 基础架构骨架：登记表驱动的模块开关和可编辑的规则清单</p>
+</header>
+<main>
+<section class="card">
+<h2>目录骨架</h2>
+<pre>AGENTS.json            总规则源头
+system/
+  core/                核心（读登记表和规则）
+  modules/             功能模块
+  config/registry.json 登记表
+ai-app/                App 端占位
+runtime/               运行时占位
+docs/INDEX.md          总目录</pre>
+</section>
+<section class="card">
+<h2>功能一：模块开关（读取 registry.json）</h2>
+<div id="mods">加载中…</div>
+</section>
+<section class="card">
+<h2>功能二：规则清单（读取 AGENTS.json）</h2>
+<ul id="rules"></ul>
+<form id="ruleForm"><input id="ruleIn" placeholder="新增一条规则" required><button>添加</button></form>
+</section>
+</main>
+<script type="module">
+import { loadRegistry, loadAgents } from "./system/core/registry.js";
+import { renderModules } from "./system/modules/modules.js";
+import { renderRules } from "./system/modules/rules.js";
+try {
+  const r = await loadRegistry();
+  renderModules(document.getElementById("mods"), r.modules);
+  const a = await loadAgents();
+  renderRules(document.getElementById("rules"), document.getElementById("ruleForm"), document.getElementById("ruleIn"), a.rules);
+} catch (e) {
+  document.getElementById("mods").textContent = "加载失败：" + e.message;
+}
+</script>
+</body>
+</html>
